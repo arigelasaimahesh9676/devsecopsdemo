@@ -11,12 +11,11 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-
 # Production stage
 FROM nginx:alpine
 
-# Update packages in the FINAL image too
-RUN apk upgrade --no-cache
+# Update Alpine package index and installed packages
+RUN apk update && apk upgrade --no-cache
 
 COPY --from=build /app/dist /usr/share/nginx/html
 
