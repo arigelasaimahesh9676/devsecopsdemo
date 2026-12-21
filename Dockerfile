@@ -1,5 +1,6 @@
 # Build stage
 FROM node:20-alpine AS build
+RUN apk upgrade --no-cache busybox
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
