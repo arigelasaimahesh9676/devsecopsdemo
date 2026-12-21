@@ -12,7 +12,7 @@ COPY . .
 RUN npm run build
 
 # Production stage
-FROM nginx:alpine
+FROM nginx:stable
 
 # Update Alpine package index and installed packages
 RUN apk update && apk upgrade --no-cache
